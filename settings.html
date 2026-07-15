@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-container">
+
+  <h1>Settings</h1>
+
+  <a href="index.html" class="back-btn">← Back</a>
+
+  <div class="settings-box">
+
+    <button onclick="toggleDarkMode()">
+      Toggle Dark Mode
+    </button>
+
+    <button onclick="clearAllData()">
+      Clear All Tasks
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+function toggleDarkMode(){
+  document.body.classList.toggle("dark");
+}
+
+function clearAllData(){
+
+  const confirmDelete = confirm("Delete all tasks?");
+
+  if(confirmDelete){
+    localStorage.removeItem("tasks");
+    alert("All tasks deleted");
+  }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Completed Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-container">
+
+  <h1>Completed Tasks</h1>
+
+  <a href="index.html" class="back-btn">← Back</a>
+
+  <ul id="completedList"></ul>
+
+</div>
+
+<script>
+
+const completedList = document.getElementById("completedList");
+
+const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+const completedTasks = tasks.filter(task => task.completed);
+
+completedTasks.forEach(task => {
+
+  const li = document.createElement("li");
+
+  li.className = "task";
+
+  li.innerHTML = `
+    <div>
+      <strong>${task.text}</strong>
+      <p>Priority: ${task.priority}</p>
+      <p>Due Date: ${task.dueDate}</p>
+    </div>
+  `;
+
+  completedList.appendChild(li);
+
+});
+
+</script>
+
+</body>
+</html>

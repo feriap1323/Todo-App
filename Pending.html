@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pending Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-container">
+
+  <h1>Pending Tasks</h1>
+
+  <a href="index.html" class="back-btn">← Back</a>
+
+  <ul id="pendingList"></ul>
+
+</div>
+
+<script>
+
+const pendingList = document.getElementById("pendingList");
+
+const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+const pendingTasks = tasks.filter(task => !task.completed);
+
+pendingTasks.forEach(task => {
+
+  const li = document.createElement("li");
+
+  li.className = "task";
+
+  li.innerHTML = `
+    <div>
+      <strong>${task.text}</strong>
+      <p>Priority: ${task.priority}</p>
+      <p>Due Date: ${task.dueDate}</p>
+    </div>
+  `;
+
+  pendingList.appendChild(li);
+
+});
+
+</script>
+
+</body>
+</html>
